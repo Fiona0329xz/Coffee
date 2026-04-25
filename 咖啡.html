@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>淮才咖啡学院 · 专业咖啡培训</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --espresso: #2C1A0E;
+    --roast: #5C3317;
+    --caramel: #C07B3A;
+    --gold: #D4A96A;
+    --cream: #F8F2E8;
+    --foam: #FDF8F0;
+    --milk: #EDE3D4;
+    --steam: #F4EDE0;
+    --text-dark: #1E1209;
+    --text-mid: #5A3E28;
+    --text-light: #9C7A5B;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans SC', sans-serif;
+    background: var(--foam);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    background: var(--espresso);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-grain {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.06'/%3E%3C/svg%3E");
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .hero-rings {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .hero-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(212,169,106,0.12);
+    animation: pulse-ring 8s ease-in-out infinite;
+  }
+
+  .hero-ring:nth-child(1) { width: 600px; height: 600px; top: 50%; left: 50%; transform: translate(-50%, -50%); animation-delay: 0s; }
+  .hero-ring:nth-child(2) { width: 800px; height: 800px; top: 50%; left: 50%; transform: translate(-50%, -50%); animation-delay: 1.5s; }
+  .hero-ring:nth-child(3) { width: 1050px; height: 1050px; top: 50%; left: 50%; transform: translate(-50%, -50%); animation-delay: 3s; }
+
+  @keyframes pulse-ring {
+    0%, 100% { opacity: 0.3; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 0.7; transform: translate(-50%, -50%) scale(1.03); }
+  }
+
+  .hero-badge {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 11px;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fade-up 1s 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', 'Noto Serif SC', serif;
+    font-size: clamp(52px, 9vw, 96px);
+    color: var(--cream);
+    line-height: 1.05;
+    text-align: center;
+    letter-spacing: -0.02em;
+    opacity: 0;
+    animation: fade-up 1s 0.5s forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(16px, 2.5vw, 22px);
+    color: var(--milk);
+    margin-top: 20px;
+    letter-spacing: 0.15em;
+    opacity: 0;
+    animation: fade-up 1s 0.7s forwards;
+  }
+
+  .hero-divider {
+    width: 60px;
+    height: 1px;
+    background: var(--caramel);
+    margin: 36px auto;
+    opacity: 0;
+    animation: fade-up 1s 0.9s forwards;
+  }
+
+  .hero-contact {
+    font-size: 13px;
+    color: rgba(253,248,240,0.6);
+    letter-spacing: 0.12em;
+    opacity: 0;
+    animation: fade-up 1s 1.1s forwards;
+    text-align: center;
+    line-height: 1.9;
+  }
+
+  .hero-contact span {
+    color: var(--gold);
+    font-size: 18px;
+    font-family: 'Noto Serif SC', serif;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fade-up 1s 1.5s forwards;
+  }
+
+  .scroll-hint-text {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: rgba(253,248,240,0.4);
+  }
+
+  .scroll-arrow {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--caramel), transparent);
+    animation: scroll-down 2s ease-in-out infinite;
+  }
+
+  @keyframes scroll-down {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== SECTION BASE ===== */
+  section { padding: 100px 24px; }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    color: var(--caramel);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .section-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(28px, 5vw, 48px);
+    color: var(--espresso);
+    line-height: 1.2;
+    font-weight: 700;
+  }
+
+  .section-title em {
+    font-style: normal;
+    color: var(--caramel);
+  }
+
+  .section-desc {
+    font-size: 15px;
+    color: var(--text-mid);
+    line-height: 1.9;
+    margin-top: 16px;
+    max-width: 560px;
+  }
+
+  /* ===== INTRO ===== */
+  .intro {
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 100px 60px;
+  }
+
+  .intro-left { }
+
+  .intro-right {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    justify-content: center;
+  }
+
+  .stat-card {
+    border-left: 3px solid var(--caramel);
+    padding-left: 20px;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    color: var(--roast);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: var(--text-light);
+    margin-top: 4px;
+    letter-spacing: 0.06em;
+  }
+
+  /* ===== COURSES ===== */
+  .courses-section {
+    background: var(--espresso);
+    padding: 100px 24px;
+  }
+
+  .courses-header {
+    max-width: 1200px;
+    margin: 0 auto 64px;
+    text-align: center;
+  }
+
+  .courses-header .section-label { color: var(--gold); }
+  .courses-header .section-title { color: var(--cream); }
+  .courses-header .section-desc { color: rgba(253,248,240,0.65); margin: 16px auto 0; }
+
+  .courses-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2px;
+  }
+
+  .course-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(212,169,106,0.15);
+    padding: 44px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+  }
+
+  .course-card:hover {
+    background: rgba(212,169,106,0.08);
+    border-color: rgba(212,169,106,0.45);
+    transform: translateY(-4px);
+  }
+
+  .course-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--caramel), var(--gold));
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+  }
+
+  .course-card:hover::before { transform: scaleX(1); }
+
+  .course-tier {
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .course-name {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 22px;
+    color: var(--cream);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .course-duration {
+    font-size: 12px;
+    color: rgba(253,248,240,0.45);
+    margin-bottom: 24px;
+    letter-spacing: 0.08em;
+  }
+
+  .course-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .course-price-label {
+    font-size: 11px;
+    color: rgba(253,248,240,0.4);
+    letter-spacing: 0.1em;
+    margin-bottom: 28px;
+  }
+
+  .course-divider {
+    height: 1px;
+    background: rgba(212,169,106,0.2);
+    margin-bottom: 24px;
+  }
+
+  .course-audience-label {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    color: var(--caramel);
+    margin-bottom: 10px;
+  }
+
+  .course-audience {
+    font-size: 13px;
+    color: rgba(253,248,240,0.7);
+    line-height: 1.7;
+  }
+
+  .course-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 20px;
+  }
+
+  .course-tag {
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 2px;
+    background: rgba(192,123,58,0.15);
+    color: var(--gold);
+    border: 1px solid rgba(192,123,58,0.3);
+    letter-spacing: 0.04em;
+  }
+
+  /* ===== CURRICULUM DEEP DIVE ===== */
+  .curriculum {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 100px 40px;
+  }
+
+  .curriculum-header { margin-bottom: 64px; }
+
+  .course-detail {
+    margin-bottom: 72px;
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .course-detail-left {
+    position: sticky;
+    top: 40px;
+  }
+
+  .course-detail-price-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 56px;
+    color: var(--roast);
+    line-height: 0.95;
+  }
+
+  .course-detail-name {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 18px;
+    color: var(--espresso);
+    font-weight: 700;
+    margin-top: 12px;
+  }
+
+  .course-detail-days {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-top: 6px;
+    letter-spacing: 0.08em;
+  }
+
+  .course-detail-for {
+    margin-top: 20px;
+    padding: 16px;
+    background: var(--steam);
+    border-left: 2px solid var(--caramel);
+  }
+
+  .course-detail-for-label {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--caramel);
+    margin-bottom: 8px;
+  }
+
+  .course-detail-for-text {
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.7;
+  }
+
+  .course-detail-right { }
+
+  .course-highlight {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 20px;
+    color: var(--espresso);
+    font-weight: 600;
+    margin-bottom: 20px;
+    line-height: 1.4;
+  }
+
+  .curriculum-points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .curriculum-points li {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    font-size: 14px;
+    color: var(--text-mid);
+    line-height: 1.6;
+  }
+
+  .curriculum-points li::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--caramel);
+    margin-top: 8px;
+    flex-shrink: 0;
+  }
+
+  .day-schedule {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .day-row {
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    gap: 16px;
+    align-items: baseline;
+    padding: 12px 16px;
+    background: var(--steam);
+    border-radius: 2px;
+  }
+
+  .day-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--caramel);
+    letter-spacing: 0.06em;
+  }
+
+  .day-content {
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.5;
+  }
+
+  .bonus-box {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    background: linear-gradient(135deg, var(--cream), var(--steam));
+    border: 1px solid var(--milk);
+    margin-top: 20px;
+  }
+
+  .bonus-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .bonus-text {
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.6;
+  }
+
+  .course-sep {
+    height: 1px;
+    background: linear-gradient(90deg, var(--milk), transparent);
+    margin-bottom: 72px;
+  }
+
+  /* ===== SCA SECTION ===== */
+  .sca-section {
+    background: linear-gradient(135deg, #1a0f06 0%, #2C1A0E 50%, #3d2211 100%);
+    padding: 100px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sca-section::before {
+    content: 'SCA';
+    position: absolute;
+    font-family: 'Playfair Display', serif;
+    font-size: 280px;
+    color: rgba(212,169,106,0.04);
+    right: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .sca-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .sca-left .section-label { color: var(--gold); }
+  .sca-left .section-title { color: var(--cream); }
+  .sca-left .section-desc { color: rgba(253,248,240,0.65); }
+
+  .sca-pricing {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 36px;
+  }
+
+  .sca-price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    border: 1px solid rgba(212,169,106,0.2);
+    transition: border-color 0.3s;
+  }
+
+  .sca-price-row:hover { border-color: rgba(212,169,106,0.6); }
+
+  .sca-price-name { font-size: 14px; color: rgba(253,248,240,0.8); }
+  .sca-price-days { font-size: 12px; color: var(--text-light); margin-top: 3px; }
+  .sca-price-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    color: var(--gold);
+  }
+
+  .sca-right {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .exam-card {
+    padding: 28px 32px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(212,169,106,0.15);
+  }
+
+  .exam-card-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 16px;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .exam-badge {
+    display: inline-block;
+    font-size: 10px;
+    padding: 3px 8px;
+    background: rgba(192,123,58,0.2);
+    color: var(--caramel);
+    border: 1px solid rgba(192,123,58,0.35);
+    letter-spacing: 0.15em;
+    margin-bottom: 14px;
+  }
+
+  .exam-card-desc {
+    font-size: 13px;
+    color: rgba(253,248,240,0.6);
+    line-height: 1.7;
+  }
+
+  /* ===== BRAND ADVANTAGES ===== */
+  .brand-section {
+    background: var(--cream);
+    padding: 100px 40px;
+  }
+
+  .brand-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .brand-header { margin-bottom: 64px; }
+
+  .brand-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .brand-card {
+    padding: 44px 36px;
+    background: var(--foam);
+    border-bottom: 3px solid transparent;
+    transition: all 0.35s ease;
+    position: relative;
+  }
+
+  .brand-card:hover {
+    border-bottom-color: var(--caramel);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(44,26,14,0.12);
+  }
+
+  .brand-icon {
+    width: 52px;
+    height: 52px;
+    background: var(--espresso);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    font-size: 22px;
+  }
+
+  .brand-card-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 18px;
+    color: var(--espresso);
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+
+  .brand-card-desc {
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.8;
+  }
+
+  /* ===== RECOMMENDATION ===== */
+  .reco-section {
+    background: var(--espresso);
+    padding: 100px 40px;
+  }
+
+  .reco-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .reco-header { margin-bottom: 64px; text-align: center; }
+  .reco-header .section-label { color: var(--gold); }
+  .reco-header .section-title { color: var(--cream); }
+
+  .reco-track {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    position: relative;
+  }
+
+  .reco-track::before {
+    content: '';
+    position: absolute;
+    top: 36px;
+    left: 12%;
+    right: 12%;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(212,169,106,0.2), rgba(212,169,106,0.6), rgba(212,169,106,0.2));
+  }
+
+  .reco-item {
+    text-align: center;
+    padding: 24px 20px;
+    position: relative;
+  }
+
+  .reco-dot {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: var(--roast);
+    border: 2px solid var(--caramel);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--gold);
+    transition: all 0.3s;
+  }
+
+  .reco-item:hover .reco-dot {
+    background: var(--caramel);
+    color: var(--espresso);
+    transform: scale(1.1);
+  }
+
+  .reco-type {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 15px;
+    color: var(--cream);
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .reco-desc {
+    font-size: 12px;
+    color: rgba(253,248,240,0.55);
+    line-height: 1.8;
+  }
+
+  .reco-badge {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 11px;
+    padding: 4px 12px;
+    background: rgba(192,123,58,0.2);
+    color: var(--gold);
+    border: 1px solid rgba(192,123,58,0.3);
+    letter-spacing: 0.04em;
+  }
+
+  /* ===== CTA ===== */
+  .cta-section {
+    background: var(--cream);
+    padding: 100px 40px;
+    text-align: center;
+  }
+
+  .cta-inner {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .cta-section .section-label { justify-content: center; }
+
+  .cta-section .section-title {
+    font-size: clamp(32px, 5vw, 52px);
+    text-align: center;
+  }
+
+  .cta-desc {
+    font-size: 15px;
+    color: var(--text-mid);
+    line-height: 1.9;
+    margin: 24px auto 48px;
+  }
+
+  .cta-phone {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    color: var(--espresso);
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+
+  .cta-phone-label {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--text-light);
+    margin-bottom: 40px;
+  }
+
+  .cta-address {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 18px 32px;
+    background: var(--espresso);
+    color: var(--cream);
+    font-size: 14px;
+    letter-spacing: 0.06em;
+  }
+
+  .cta-note {
+    margin-top: 48px;
+    padding: 20px 32px;
+    background: var(--steam);
+    border: 1px solid var(--milk);
+    font-size: 13px;
+    color: var(--text-light);
+    line-height: 1.9;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--espresso);
+    padding: 48px 40px;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+  }
+
+  .footer-tagline {
+    font-size: 12px;
+    color: rgba(253,248,240,0.4);
+    letter-spacing: 0.25em;
+    margin-top: 8px;
+    margin-bottom: 24px;
+  }
+
+  .footer-line {
+    width: 40px;
+    height: 1px;
+    background: rgba(212,169,106,0.3);
+    margin: 0 auto 24px;
+  }
+
+  .footer-info {
+    font-size: 12px;
+    color: rgba(253,248,240,0.35);
+    line-height: 2;
+    letter-spacing: 0.06em;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .intro {
+      grid-template-columns: 1fr;
+      padding: 60px 32px;
+      gap: 48px;
+    }
+
+    .course-detail {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .course-detail-left { position: static; }
+
+    .sca-inner {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+
+    .brand-cards {
+      grid-template-columns: 1fr;
+    }
+
+    .reco-track {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .reco-track::before { display: none; }
+  }
+
+  @media (max-width: 600px) {
+    .courses-grid { grid-template-columns: 1fr; }
+    .reco-track { grid-template-columns: 1fr; }
+    .cta-phone { font-size: 36px; }
+    section, .curriculum, .sca-section, .brand-section, .reco-section, .cta-section {
+      padding: 64px 20px;
+    }
+    .intro { padding: 64px 20px; }
+  }
+
+  /* Intersection observer animations */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-grain"></div>
+  <div class="hero-rings">
+    <div class="hero-ring"></div>
+    <div class="hero-ring"></div>
+    <div class="hero-ring"></div>
+  </div>
+
+  <div class="hero-badge">Huai Cai Coffee Academy · 2026</div>
+  <h1 class="hero-title">淮才<em>咖啡</em>学院</h1>
+  <p class="hero-sub">专业咖啡师培训 · 国际认证课程体系</p>
+  <div class="hero-divider"></div>
+  <div class="hero-contact">
+    <span>400 119 8090</span>
+    徐州经济开发区 · 淮海人力资源服务产业园
+  </div>
+
+  <div class="scroll-hint">
+    <span class="scroll-hint-text">探索课程</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ===== INTRO ===== -->
+<div style="background:var(--cream)">
+  <div class="intro">
+    <div class="intro-left reveal">
+      <div class="section-label">关于我们</div>
+      <h2 class="section-title">让每一位学员，<br>都能<em>做出好咖啡</em></h2>
+      <p class="section-desc">淮才咖啡学院依托政府认证背景，构建从入门到职业的完整培训体系。我们相信，专业的课程是品牌最好的名片。无论是咖啡爱好者、职场进修者，还是准备独立创业的你，这里都有一条适合你的成长路径。</p>
+    </div>
+    <div class="intro-right">
+      <div class="stat-card reveal reveal-delay-1">
+        <div class="stat-num">10+</div>
+        <div class="stat-label">人即可开班 · 小班制精英教学</div>
+      </div>
+      <div class="stat-card reveal reveal-delay-2">
+        <div class="stat-num">双证</div>
+        <div class="stat-label">迈普结业证 + SCA 国际认证证书</div>
+      </div>
+      <div class="stat-card reveal reveal-delay-3">
+        <div class="stat-num">政府</div>
+        <div class="stat-label">区夜校定点机构 · 高层次人才认证商户</div>
+      </div>
+      <div class="stat-card reveal reveal-delay-4">
+        <div class="stat-num">免费</div>
+        <div class="stat-label">支持一节试听课 · 零门槛体验</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== COURSES OVERVIEW ===== -->
+<section class="courses-section">
+  <div class="courses-header reveal">
+    <div class="section-label">核心课程体系</div>
+    <h2 class="section-title" style="color:var(--cream)">四大课程，<em style="color:var(--gold)">一条晋升路径</em></h2>
+    <p class="section-desc">从零基础到国际认证，我们为不同阶段的你量身定制学习方案。</p>
+  </div>
+
+  <div class="courses-grid">
+    <!-- Card 1 -->
+    <div class="course-card reveal reveal-delay-1">
+      <div class="course-tier">Entry Level · 引流款</div>
+      <div class="course-name">综合咖啡师班</div>
+      <div class="course-duration">初级基础 · 4+1 天</div>
+      <div class="course-price">¥1,980</div>
+      <div class="course-price-label">内训定价</div>
+      <div class="course-divider"></div>
+      <div class="course-audience-label">适合人群</div>
+      <div class="course-audience">零基础爱好者<br>副业技能储备者<br>咖啡职业入门者</div>
+      <div class="course-tags">
+        <span class="course-tag">极致性价比</span>
+        <span class="course-tag">快速成班</span>
+        <span class="course-tag">结业证书</span>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="course-card reveal reveal-delay-2">
+      <div class="course-tier">Intermediate · 进阶</div>
+      <div class="course-name">综合咖啡师班</div>
+      <div class="course-duration">初/中连续 · 7+1 天</div>
+      <div class="course-price">¥3,280</div>
+      <div class="course-price-label">内训定价</div>
+      <div class="course-divider"></div>
+      <div class="course-audience-label">适合人群</div>
+      <div class="course-audience">在职咖啡从业者<br>拉花技能进修者<br>精品店准店员</div>
+      <div class="course-tags">
+        <span class="course-tag">拉花深度培训</span>
+        <span class="course-tag">视觉美学</span>
+        <span class="course-tag">职场竞争力</span>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="course-card reveal reveal-delay-3">
+      <div class="course-tier">Professional · 全能</div>
+      <div class="course-name">全能咖啡师班</div>
+      <div class="course-duration">全体系 · 11+1 天</div>
+      <div class="course-price">¥5,980</div>
+      <div class="course-price-label">内训定价</div>
+      <div class="course-divider"></div>
+      <div class="course-audience-label">适合人群</div>
+      <div class="course-audience">职业咖啡师<br>独立开店创业者</div>
+      <div class="course-tags">
+        <span class="course-tag">开店闭环</span>
+        <span class="course-tag">成本核算</span>
+        <span class="course-tag">金杯萃取</span>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="course-card reveal reveal-delay-4">
+      <div class="course-tier">International · 国际认证</div>
+      <div class="course-name">SCA 国际证书班</div>
+      <div class="course-duration">初级3天 / 初+中级5天</div>
+      <div class="course-price">¥3,980<span style="font-size:22px;opacity:0.6"> / 5,980</span></div>
+      <div class="course-price-label">初级 / 初+中级</div>
+      <div class="course-divider"></div>
+      <div class="course-audience-label">适合人群</div>
+      <div class="course-audience">需要国际背书者<br>连锁店晋升候选人<br>有海外发展需求者</div>
+      <div class="course-tags">
+        <span class="course-tag">国际认可</span>
+        <span class="course-tag">专业考场</span>
+        <span class="course-tag">名师授课</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CURRICULUM DETAIL ===== -->
+<div style="background:var(--foam)">
+  <div class="curriculum">
+    <div class="curriculum-header reveal">
+      <div class="section-label">课程详情</div>
+      <h2 class="section-title">每一天，都有<em>清晰的收获</em></h2>
+    </div>
+
+    <!-- 4+1天 -->
+    <div class="course-detail reveal">
+      <div class="course-detail-left">
+        <div class="course-detail-price-big">¥1,980</div>
+        <div class="course-detail-name">综合咖啡师班</div>
+        <div class="course-detail-days">初级基础 · 4+1 天</div>
+        <div class="course-detail-for">
+          <div class="course-detail-for-label">最适合</div>
+          <div class="course-detail-for-text">零基础 · 兴趣爱好<br>副业技能 · 职业入门</div>
+        </div>
+      </div>
+      <div class="course-detail-right">
+        <div class="course-highlight">快速交付的黄金入门模型</div>
+        <ul class="curriculum-points">
+          <li>掌握研磨、萃取及意式咖啡基础操作，建立扎实技术底盘</li>
+          <li>学会商业爆款饮品调制，课程结束即可上手出品</li>
+          <li>结课颁发"迈普职业培训学校"官方结业证书</li>
+          <li>可继续报名后续进阶班（7+1天/11+1天）</li>
+        </ul>
+        <div class="bonus-box">
+          <div class="bonus-icon">🎁</div>
+          <div class="bonus-text"><strong>额外赋能：</strong>人社证书考试前1周，免费提供半天复习辅导，助力顺利拿证。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-sep"></div>
+
+    <!-- 7+1天 -->
+    <div class="course-detail reveal">
+      <div class="course-detail-left">
+        <div class="course-detail-price-big">¥3,280</div>
+        <div class="course-detail-name">综合咖啡师班</div>
+        <div class="course-detail-days">初/中连续 · 7+1 天</div>
+        <div class="course-detail-for">
+          <div class="course-detail-for-label">最适合</div>
+          <div class="course-detail-for-text">在职从业者 · 拉花进修<br>想开网红店 · 精品店员工</div>
+        </div>
+      </div>
+      <div class="course-detail-right">
+        <div class="course-highlight">在基础之上，重塑"视觉美学"</div>
+        <div class="day-schedule">
+          <div class="day-row">
+            <div class="day-label">DAY 1–5</div>
+            <div class="day-content">继承基础班全部核心实操内容，夯实萃取与意式技能</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">DAY 6</div>
+            <div class="day-content">拉花基本功——融合度控制、流量节奏、基础心形图案</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">DAY 7</div>
+            <div class="day-content">经典花型实战——叶子、郁金香、多重构图拉花</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">DAY 8</div>
+            <div class="day-content">咖啡艺术大师进阶——天鹅、玫瑰等创意高阶花型</div>
+          </div>
+        </div>
+        <div class="bonus-box">
+          <div class="bonus-icon">🎁</div>
+          <div class="bonus-text"><strong>额外赋能：</strong>人社证书考试前1周，免费提供半天复习辅导，让你带证上岗。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-sep"></div>
+
+    <!-- 11+1天 -->
+    <div class="course-detail reveal">
+      <div class="course-detail-left">
+        <div class="course-detail-price-big">¥5,980</div>
+        <div class="course-detail-name">全能咖啡师班</div>
+        <div class="course-detail-days">全体系 · 11+1 天</div>
+        <div class="course-detail-for">
+          <div class="course-detail-for-label">最适合</div>
+          <div class="course-detail-for-text">职业咖啡师 · 独立创业者<br>准备开店的你</div>
+        </div>
+      </div>
+      <div class="course-detail-right">
+        <div class="course-highlight">不只是学冲煮，更是学如何运营一家赚钱的咖啡店</div>
+        <div class="day-schedule">
+          <div class="day-row">
+            <div class="day-label">DAY 1–8</div>
+            <div class="day-content">包含基础班 + 进阶班全部实操内容（含拉花艺术）</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">DAY 9</div>
+            <div class="day-content">金杯准则——深度萃取逻辑，利用浓度计调配，掌握不同产地豆A/B版萃取方案</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">DAY 10</div>
+            <div class="day-content">爆款逻辑——商业特调研发，当季风味高毛利产品，视觉包装与创意装饰</div>
+          </div>
+          <div class="day-row">
+            <div class="day-label">DAY 11–12</div>
+            <div class="day-content">运营实战——基础烘焙理论、吧台管理、成本核算、模拟考试与开店逻辑梳理</div>
+          </div>
+        </div>
+        <div class="bonus-box">
+          <div class="bonus-icon">🏆</div>
+          <div class="bonus-text"><strong>创业闭环：</strong>从零基础到具备独立开店能力，真正做到即学即用，一步到位职业水准。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCA SECTION ===== -->
+<section class="sca-section">
+  <div class="sca-inner">
+    <div class="sca-left reveal">
+      <div class="section-label">国际认证</div>
+      <h2 class="section-title">SCA<em style="color:var(--gold)"> 国际</em><br>证书班</h2>
+      <p class="section-desc">SCA（精品咖啡协会）认证是全球咖啡行业最具公信力的职业资质，适合有国际背书需求、连锁晋升或海外发展计划的从业者。</p>
+
+      <div class="sca-pricing">
+        <div class="sca-price-row">
+          <div>
+            <div class="sca-price-name">初级证书班</div>
+            <div class="sca-price-days">认证考试 · 3 天</div>
+          </div>
+          <div class="sca-price-num">¥3,980</div>
+        </div>
+        <div class="sca-price-row">
+          <div>
+            <div class="sca-price-name">初+中级证书班</div>
+            <div class="sca-price-days">认证考试 · 5 天</div>
+          </div>
+          <div class="sca-price-num">¥5,980</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sca-right reveal reveal-delay-2">
+      <div class="exam-card">
+        <div class="exam-badge">必考项 · 技术</div>
+        <div class="exam-card-title">磨豆机校准与感官判断</div>
+        <div class="exam-card-desc">10分钟内完成研磨校准，实现16g粉出40g液（22–26秒）。通过品尝准确描述萃取程度，判断酸度、苦度与醇厚度。</div>
+      </div>
+
+      <div class="exam-card">
+        <div class="exam-badge">必考项 · 感官</div>
+        <div class="exam-card-title">三段式浓缩识别</div>
+        <div class="exam-card-desc">将1杯浓缩拆解为3个10ml样本，按顺序识别：高酸高醇厚（第一段）· 平衡高甜度（第二段）· 重苦低醇厚（第三段）。</div>
+      </div>
+
+      <div class="exam-card">
+        <div class="exam-badge">必考项 · 实操</div>
+        <div class="exam-card-title">订单效率与拉花标准</div>
+        <div class="exam-card-desc">6分钟内完成4杯订单（单份浓缩+2杯卡布奇诺+1杯豆奶拿铁）。5分钟内完成两杯自由注入图案，奶泡质量3级以上，三布专用卫生规范。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BRAND ADVANTAGES ===== -->
+<section class="brand-section">
+  <div class="brand-inner">
+    <div class="brand-header reveal">
+      <div class="section-label">品牌实力</div>
+      <h2 class="section-title">三大<em>官方背书</em>，<br>让你放心选择</h2>
+    </div>
+
+    <div class="brand-cards">
+      <div class="brand-card reveal reveal-delay-1">
+        <div class="brand-icon">🏅</div>
+        <div class="brand-card-title">高层次人才认证商户</div>
+        <div class="brand-card-desc">淮才咖啡已正式入驻政府认证名单。持有"高层次人才消费券"可直接进店抵扣消费，是身份与品质的双重背书，彰显学院正规资质。</div>
+      </div>
+
+      <div class="brand-card reveal reveal-delay-2">
+        <div class="brand-icon">🏛️</div>
+        <div class="brand-card-title">人社考点申请中</div>
+        <div class="brand-card-desc">正积极申请徐州首家人社局咖啡师证书考试点，率先布局行业稀缺资源。学员可在熟悉环境中参加官方考试，通过率更有保障。</div>
+      </div>
+
+      <div class="brand-card reveal reveal-delay-3">
+        <div class="brand-icon">🎓</div>
+        <div class="brand-card-title">区夜校定点培训机构</div>
+        <div class="brand-card-desc">已正式入驻政府夜校体系，课程具备强公信力，生源覆盖面广。依托官方渠道，极大降低学员信任建立成本，为品牌带来持续稳定的客群。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RECOMMENDATION ===== -->
+<section class="reco-section">
+  <div class="reco-inner">
+    <div class="reco-header reveal">
+      <div class="section-label">精准推荐</div>
+      <h2 class="section-title" style="color:var(--cream)">你是哪种学员？</h2>
+    </div>
+
+    <div class="reco-track">
+      <div class="reco-item reveal reveal-delay-1">
+        <div class="reco-dot">¥1,980</div>
+        <div class="reco-type">基础体验者</div>
+        <div class="reco-desc">4天入门专业萃取与爆款出品，获得正规结业证书，人社证书考前免费辅导</div>
+        <span class="reco-badge">综合班 4+1天</span>
+      </div>
+
+      <div class="reco-item reveal reveal-delay-2">
+        <div class="reco-dot">¥3,280</div>
+        <div class="reco-type">技能渴望者</div>
+        <div class="reco-desc">8天系统学习，拉出天鹅玫瑰等高阶图案，提升职场竞争力与社媒表现力</div>
+        <span class="reco-badge">综合班 7+1天</span>
+      </div>
+
+      <div class="reco-item reveal reveal-delay-3">
+        <div class="reco-dot">¥5,980</div>
+        <div class="reco-type">职业/开店派</div>
+        <div class="reco-desc">12天从零到开店闭环，含成本核算、金杯萃取，一步到位达到职业开店水准</div>
+        <span class="reco-badge">全能班 11+1天</span>
+      </div>
+
+      <div class="reco-item reveal reveal-delay-4">
+        <div class="reco-dot">SCA</div>
+        <div class="reco-type">证书刚需派</div>
+        <div class="reco-desc">国际SCA认证，专业考场级环境，名师全程辅导，满足高要求职业发展需求</div>
+        <span class="reco-badge">国际证书班</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <div class="section-label reveal" style="display:block;text-align:center">立即咨询</div>
+    <h2 class="section-title reveal">开始你的<br><em>咖啡师之旅</em></h2>
+    <p class="cta-desc reveal">支持一节免费试听课，10人即可开班。每一个员工都是品牌的窗口，专业引导，信任成交。</p>
+
+    <div class="cta-phone reveal">400 119 8090</div>
+    <div class="cta-phone-label reveal">咨询热线 · 工作日 09:00–18:00</div>
+
+    <div class="cta-address reveal">
+      <span>📍</span>
+      徐州经济开发区 · 淮海人力资源服务产业园
+    </div>
+
+    <div class="cta-note reveal">
+      <strong>温馨提示：</strong>10人即开班，支持一节免费试听课邀约。+1天政策说明：人社证书跑通后，已培训过的学员可免费享受一次考前复习与指导。小班制精英授课，每班10–15人，保证教学质量。
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-logo">HUAI CAI COFFEE</div>
+  <div class="footer-tagline">淮才咖啡学院 · 专业引导 · 信任成交</div>
+  <div class="footer-line"></div>
+  <div class="footer-info">
+    咨询热线：400 119 8090<br>
+    地址：徐州经济开发区淮海人力资源服务产业园<br>
+    © 2026 淮才咖啡学院 · Huai Cai Coffee Training
+  </div>
+</footer>
+
+<script>
+  // Intersection Observer for reveal animations
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
